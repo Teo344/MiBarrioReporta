@@ -1,0 +1,6 @@
+# Dependencias para ejecutar la aplicación (equivalen al alcance compile/runtime de Maven).
+# Versiones fijadas para que todos los entornos instalen exactamente lo mismo.
+Django==5.2.19
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+psycopg[binary]==3.3.9

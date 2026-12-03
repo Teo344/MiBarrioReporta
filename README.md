@@ -24,7 +24,7 @@ El proyecto usa Python y Django en lugar de Java y Spring Boot, según el Anexo 
 | En el taller (Java) | En Mi Barrio Reporta |
 |---|---|
 | Maven y `pom.xml` | pip con `requirements.txt` (ejecutar) y `requirements-dev.txt` (pruebas) |
-| `./mvnw clean verify` | `python manage.py check` y `pytest` |
+| `./mvnw clean verify` | `pip install -r requirements-dev.txt`, luego `python manage.py check` y `pytest` |
 | `./mvnw dependency:tree` | `pipdeptree` |
 | Perfiles dev, test y prod | `config/settings/dev.py`, `test.py` y `prod.py`, elegidos con `DJANGO_SETTINGS_MODULE` |
 | H2 | SQLite en local y en pruebas; PostgreSQL en preproducción y producción |
@@ -48,8 +48,8 @@ pip install -r requirements-dev.txt
 python manage.py check
 pytest
 
-# 4. Crear la base de datos local y ejecutar la aplicación
-python manage.py migrate
+# 4. Crear la base de datos local (solo después de #36, ver la nota) y ejecutar la aplicación
+python manage.py migrate       # después de #36
 python manage.py runserver
 ```
 

@@ -10,6 +10,9 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "solo-para-desarrollo-local-no-usar-en
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
+# Permite `python manage.py cargar_datos_ejemplo` (3 gestores para probar en Swagger UI).
+CARGAR_DATOS_EJEMPLO = True
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",

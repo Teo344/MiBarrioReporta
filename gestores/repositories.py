@@ -42,6 +42,10 @@ def contar_activos(bloquear=False):
     return len(gestores.values_list("pk", flat=True))
 
 
+def crear(nombre, correo, password=None):
+    return Gestor.objects.create_user(correo=correo, nombre=nombre, password=password)
+
+
 def guardar(gestor):
     gestor.save()
     return gestor

@@ -66,6 +66,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Usuario personalizado: el gestor inicia sesión con su correo (CU09 y CU10).
+AUTH_USER_MODEL = "gestores.Gestor"
+
 # API REST y documentación (Swagger UI en /api/docs/)
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",

@@ -17,7 +17,65 @@ Aplicación web para que los vecinos del **Barrio Cuendina (Amaguaña)** reporte
 
 ## Tecnología
 
-Python 3.13 · Django 5.2 LTS · PostgreSQL 17 · Bootstrap · Docker Compose v2 · GitHub Actions. Las razones de la arquitectura y de la tecnología están en el [borrador de arquitectura](docs/04-arquitectura/Borrador_Arquitectura_Criollo_Cepeda.pdf).
+Python 3.13 · Django 5.2 LTS · Django REST Framework · drf-spectacular (Swagger UI) · PostgreSQL 17 · Bootstrap · Docker Compose v2 · GitHub Actions. Las razones de la arquitectura y de la tecnología están en el [borrador de arquitectura](docs/04-arquitectura/Borrador_Arquitectura_Criollo_Cepeda.pdf).
+
+El proyecto usa Python y Django en lugar de Java y Spring Boot, según el Anexo F del taller del avance 1. Herramientas equivalentes:
+
+| En el taller (Java) | En Mi Barrio Reporta |
+|---|---|
+| Maven y `pom.xml` | pip con `requirements.txt` (ejecutar) y `requirements-dev.txt` (pruebas) |
+| `./mvnw clean verify` | `pip install -r requirements-dev.txt`, luego `python manage.py check` y `pytest` |
+| `./mvnw dependency:tree` | `pipdeptree` |
+| Perfiles dev, test y prod | `config/settings/dev.py`, `test.py` y `prod.py`, elegidos con `DJANGO_SETTINGS_MODULE` |
+| H2 | SQLite en local y en pruebas; PostgreSQL en preproducción y producción |
+| Swagger UI (springdoc) | drf-spectacular |
+| `@RestControllerAdvice` | Manejador de excepciones de Django REST Framework |
+
+## Cómo instalar, probar y ejecutar
+
+Requisitos: Python 3.13 y Git. Los comandos se ejecutan en la raíz del repositorio.
+
+```bash
+# 1. Crear y activar el entorno virtual
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # Linux o macOS
+
+# 2. Instalar las dependencias (incluye las de pruebas)
+pip install -r requirements-dev.txt
+
+# 3. Verificar la configuración y correr las pruebas (equivale a ./mvnw clean verify)
+python manage.py check
+pytest
+
+# 4. Crear la base de datos local (solo después de #36, ver la nota) y ejecutar la aplicación
+python manage.py migrate       # después de #36
+python manage.py runserver
+```
+
+Por defecto se usa la configuración de desarrollo (`config.settings.dev`), con SQLite en el archivo `db.sqlite3`, que no se sube al repositorio. `pytest` usa siempre `config.settings.test`.
+
+> Mientras el modelo `Gestor` (#36) no esté en `main`, no se ejecuta `migrate`: Django exige que el usuario personalizado exista antes de la primera migración.
+
+Con la aplicación en marcha:
+
+- Swagger UI: http://localhost:8000/api/docs/
+- Esquema OpenAPI: http://localhost:8000/api/schema/
+- Administración de Django: http://localhost:8000/admin/
+
+Para ver el árbol de dependencias: `pipdeptree`.
+
+## Módulos
+
+| Módulo | Ruta | Operaciones | Estado |
+|---|---|---|---|
+| Gestores (CU09) | `/api/gestores` | `GET`, `GET /{id}`, `POST`, `PUT /{id}`, `PATCH /{id}/baja` | En construcción (#36, #37) |
+
+Las decisiones del módulo (atributos, validaciones y reglas de negocio) están en [DECISIONES.md](docs/proceso/DECISIONES.md).
+
+## Entornos
+
+Local, pruebas, preproducción y producción, con su configuración y sus variables, en [ENTORNOS.md](docs/proceso/ENTORNOS.md).
 
 ## Estructura del repositorio
 
@@ -25,6 +83,13 @@ Python 3.13 · Django 5.2 LTS · PostgreSQL 17 · Bootstrap · Docker Compose v2
 .
 ├── README.md            qué es el proyecto, equipo y cómo trabajar
 ├── CONTRIBUTING.md      ramas, commits, pull requests y definición de terminado
+├── manage.py            comandos de Django (check, migrate, runserver)
+├── requirements.txt     dependencias para ejecutar
+├── requirements-dev.txt dependencias para pruebas y herramientas
+├── pytest.ini           pytest usa config.settings.test
+├── config/              proyecto Django: settings por entorno (base, dev, test, prod) y rutas
+├── gestores/            app del módulo de gestores, un archivo por capa
+│                        (models, repositories, serializers, services, views, exceptions)
 ├── .gitignore
 ├── .github/             plantillas de pull request e issues
 └── docs/
@@ -32,7 +97,7 @@ Python 3.13 · Django 5.2 LTS · PostgreSQL 17 · Bootstrap · Docker Compose v2
     ├── 02-requisitos/   requisitos, historias, backlog y plan de sprints (Tarea 2)
     ├── 03-modelado/     casos de uso y diagrama editable (Tarea 3)
     ├── 04-arquitectura/ decisión de arquitectura
-    └── proceso/         PROCESO.md y actas de retrospectiva
+    └── proceso/         PROCESO.md, DECISIONES.md, ENTORNOS.md y actas de retrospectiva
 ```
 
 ## Cómo trabajar
@@ -51,5 +116,10 @@ El detalle está en [CONTRIBUTING.md](CONTRIBUTING.md).
 |---|---|---|---|
 | Mateo Criollo | Teo344 | Líder, Calidad y DevOps | Estructura, CONTRIBUTING, PROCESO.md y retrospectiva |
 | David Cepeda | davidcepeda1 | Analista | Plantillas, diagrama editable y revisión de PR |
+
+Roles en el avance 1 de la Tarea 3 (el taller define 3 roles; el grupo tiene 2 integrantes):
+
+- Mateo Criollo: entornos e integración, y API (servicio, controlador y manejo de errores).
+- David Cepeda: construcción (esqueleto, dependencias, modelo, repositorio y serializers).
 
 Tablero del proyecto: https://github.com/users/Teo344/projects/2

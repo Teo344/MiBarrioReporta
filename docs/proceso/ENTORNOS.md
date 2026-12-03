@@ -30,11 +30,31 @@ En el repositorio no se escribe ninguna contraseña ni clave real. Producción y
 
 ## Requisitos de la máquina local
 
-> **Sección a cargo de David Cepeda** (se completa en su propio PR).
+| Herramienta | Versión | Para qué |
+|---|---|---|
+| Python | 3.13 (también funciona con 3.14) | Ejecutar Django y las pruebas; incluye `pip` y `venv` |
+| Git | Cualquier versión reciente | Clonar el repositorio y trabajar con ramas |
+| Editor o IDE | Libre elección (por ejemplo, VS Code) | Escribir y revisar el código |
+
+No hace falta instalar PostgreSQL ni Docker para trabajar en local: dev y test usan SQLite. Docker se necesitará desde el sprint 6, cuando se cree preproducción.
+
+Probado en Linux (CachyOS) con Python 3.13 y 3.14. [Confirmar en Windows].
 
 ## Variables de entorno (solo nombres, nunca valores)
 
-> **Sección a cargo de David Cepeda** (se completa en su propio PR).
+| Variable | Dónde se usa | Para qué | ¿Obligatoria? |
+|---|---|---|---|
+| `DJANGO_SETTINGS_MODULE` | Todos | Elige el perfil: `config.settings.dev`, `test` o `prod` | No en local: `manage.py` usa dev y `pytest.ini` usa test |
+| `SECRET_KEY` | prod (opcional en dev) | Clave para firmar sesiones y tokens | Sí en prod |
+| `DEBUG` | prod | Activa las trazas de error detalladas | No; si falta, queda desactivado |
+| `ALLOWED_HOSTS` | prod | Dominios permitidos, separados por comas | Sí en prod |
+| `DB_HOST` | prod | Servidor de PostgreSQL | Sí en prod |
+| `DB_PORT` | prod | Puerto de PostgreSQL | No; si falta, usa el puerto estándar |
+| `DB_NAME` | prod | Nombre de la base de datos | Sí en prod |
+| `DB_USER` | prod | Usuario de la base de datos | Sí en prod |
+| `DB_PASSWORD` | prod | Contraseña de la base de datos | Sí en prod |
+
+Los valores reales nunca se suben al repositorio. Si falta una variable obligatoria, `prod` no arranca y muestra cuál falta.
 
 ## Diferencias conocidas entre entornos
 

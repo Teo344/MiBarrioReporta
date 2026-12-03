@@ -11,7 +11,7 @@ Aplicación web para que los vecinos del **Barrio Cuendina (Amaguaña)** reporte
 
 | Hito | Semana | Estado |
 |---|---|---|
-| v0.1.0: requisitos, casos de uso, arquitectura y prototipo | 6 | En curso |
+| v0.1.0: requisitos, casos de uso, arquitectura y prototipo | 6 | Hecho |
 | v1.0: reporte, consulta, moderación y listado público | 11 | Pendiente |
 | v1.1: versión validada en el piloto | 16 | Pendiente |
 

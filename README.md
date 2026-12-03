@@ -48,14 +48,14 @@ pip install -r requirements-dev.txt
 python manage.py check
 pytest
 
-# 4. Crear la base de datos local (solo después de #36, ver la nota) y ejecutar la aplicación
-python manage.py migrate       # después de #36
+# 4. Crear la base de datos local y ejecutar la aplicación
+python manage.py migrate
 python manage.py runserver
 ```
 
 Por defecto se usa la configuración de desarrollo (`config.settings.dev`), con SQLite en el archivo `db.sqlite3`, que no se sube al repositorio. `pytest` usa siempre `config.settings.test`.
 
-> Mientras el modelo `Gestor` (#36) no esté en `main`, no se ejecuta `migrate`: Django exige que el usuario personalizado exista antes de la primera migración.
+Para entrar a la administración de Django, crea un usuario con `python manage.py createsuperuser`: pide el correo, el nombre y la contraseña, y la contraseña queda solo en tu base local.
 
 Con la aplicación en marcha:
 

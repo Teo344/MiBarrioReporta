@@ -72,7 +72,12 @@ AUTH_USER_MODEL = "gestores.Gestor"
 # API REST y documentación (Swagger UI en /api/docs/)
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    # Errores 400, 404 y 409 en formato ProblemDetail (RFC 7807).
+    "EXCEPTION_HANDLER": "gestores.exceptions.manejar_errores",
 }
+
+# Solo la configuración dev permite cargar los datos de ejemplo (equivale a @Profile("dev")).
+CARGAR_DATOS_EJEMPLO = False
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Mi Barrio Reporta API",

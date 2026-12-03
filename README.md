@@ -50,6 +50,7 @@ pytest
 
 # 4. Crear la base de datos local y ejecutar la aplicación
 python manage.py migrate
+python manage.py cargar_datos_ejemplo   # 3 gestores de ejemplo (solo en dev)
 python manage.py runserver
 ```
 
@@ -69,9 +70,9 @@ Para ver el árbol de dependencias: `pipdeptree`.
 
 | Módulo | Ruta | Operaciones | Estado |
 |---|---|---|---|
-| Gestores (CU09) | `/api/gestores` | `GET`, `GET /{id}`, `POST`, `PUT /{id}`, `PATCH /{id}/baja` | En construcción (#36, #37) |
+| Gestores (CU09) | `/api/gestores` | `GET` (filtro `?activo=true/false`), `GET /{id}`, `POST`, `PUT /{id}`, `PATCH /{id}/baja` | Disponible |
 
-Las decisiones del módulo (atributos, validaciones y reglas de negocio) están en [DECISIONES.md](docs/proceso/DECISIONES.md).
+Las decisiones del módulo (atributos, validaciones y reglas de negocio) están en [DECISIONES.md](docs/proceso/DECISIONES.md). Los errores se devuelven en formato ProblemDetail (RFC 7807): 400 si los datos no son válidos, 404 si el gestor no existe y 409 si se viola una regla de negocio (correo repetido o dar de baja al último gestor activo).
 
 ## Entornos
 

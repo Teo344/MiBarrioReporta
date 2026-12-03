@@ -38,7 +38,7 @@ En el repositorio no se escribe ninguna contraseña ni clave real. Producción y
 
 No hace falta instalar PostgreSQL ni Docker para trabajar en local: dev y test usan SQLite. Docker se necesitará desde el sprint 6, cuando se cree preproducción.
 
-Probado en Linux (CachyOS) con Python 3.13 y 3.14. [Confirmar en Windows].
+Probado en Linux (CachyOS) con Python 3.13 y 3.14, y en Windows 11 con Python 3.15. En Windows, si el Control de aplicaciones bloquea `pip.exe` o `pytest.exe`, usar `python -m pip` y `python -m pytest`.
 
 ## Variables de entorno (solo nombres, nunca valores)
 

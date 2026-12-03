@@ -15,7 +15,7 @@ Esta hoja se llenó entre los dos integrantes antes de escribir código. Cualqui
 | Proyecto y app (equivale al paquete base) | Proyecto Django `config`, app `gestores` |
 | Entidad principal de este avance | `Gestor` |
 | Tipo de modelo | Usuario personalizado de Django (`AUTH_USER_MODEL = "gestores.Gestor"`), basado en `AbstractBaseUser` y `PermissionsMixin`, con `correo` como nombre de usuario (`USERNAME_FIELD`). Se define antes de la primera migración, porque Django no permite cambiar el modelo de usuario después. |
-| Atributos y tipo | `nombre` (texto, máx. 100) · `correo` (email, único) · `password` (texto, guardada con hash) · `activo` (booleano, por defecto `True`) · `fecha_registro` (fecha y hora, automática) |
+| Atributos y tipo (del modelo E-R) | `nombre` (texto, máx. 100) · `correo` (email, único) · `password` (texto, guardada con hash, solo de entrada) · `activo` (booleano, por defecto `True`) |
 | Atributo único o estado | `correo` único · estado con el campo `activo`: `True` (activo) o `False` (inactivo) |
 | Validaciones de entrada | `nombre` obligatorio, máx. 100 caracteres · `correo` obligatorio y con formato válido · `password` obligatoria al crear y validada con los validadores de contraseña de Django (mínimo 8 caracteres, no común, no solo números) |
 | Reglas de negocio | (1) El correo no se repite entre gestores (CU09, flujo 4a). (2) No se puede desactivar al último gestor activo (**RN5**, CU09, flujo 3b). Las dos responden **409**. |
@@ -46,4 +46,4 @@ Esta hoja se llenó entre los dos integrantes antes de escribir código. Cualqui
 | Mateo Criollo | Integrante 1 · Entornos e integración + Integrante 3 · API | Parte 1 y Parte 3 | David |
 | David Cepeda | Integrante 2 · Construcción | Parte 2 | Mateo |
 
-El detalle de tareas, ramas y dependencias está en [CONTEXTO_TALLER2.md](CONTEXTO_TALLER2.md).
+Las tareas del avance están en los issues #31 a #39 del tablero, cada una con su responsable.

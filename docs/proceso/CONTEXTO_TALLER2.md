@@ -80,16 +80,17 @@ La entidad del avance **no** puede ser la operación central (esa es la entrega 
 | Problema y usuario principal | Vecinos del barrio Cuendina reportan problemas urbanos sin cuenta; la directiva (gestores) los gestiona |
 | Proyecto / app | proyecto `config`, app `gestores` |
 | Entidad principal del avance | `Gestor` |
-| Atributos (mín. 4) | `nombre` (texto), `correo` (email, único), `telefono` (texto, opcional), `estado` (enum), `fecha_registro` (fecha, automática) |
-| Atributo único o estado | `correo` único; `estado` ACTIVO / INACTIVO |
-| Validaciones de entrada (mín. 2) | `nombre` obligatorio, máx. 100; `correo` obligatorio y con formato válido; `telefono` 10 dígitos si se envía |
+| Tipo de modelo (**acordado**) | Usuario personalizado de Django: `AUTH_USER_MODEL = "gestores.Gestor"`, con `correo` como `USERNAME_FIELD` |
+| Atributos (mín. 4) | `nombre` (texto), `correo` (email, único), `password` (con hash), `activo` (booleano), `fecha_registro` (fecha, automática) |
+| Atributo único o estado | `correo` único; estado con `activo` (True / False) |
+| Validaciones de entrada (mín. 2) | `nombre` obligatorio, máx. 100; `correo` obligatorio y con formato válido; `password` obligatoria al crear, con los validadores de Django |
 | Regla de negocio | El correo no se repite; no se da de baja al último gestor activo (RN5) |
 | Casos de uso que cubre | CU09 Administrar gestores |
 | Endpoints | `/api/gestores`: GET, GET `/{id}`, POST, PUT `/{id}`, PATCH `/{id}/baja` |
-| Datos de ejemplo (3) | 3 gestores ficticios de la directiva (presidente, secretario, vocal), todos ACTIVO |
+| Datos de ejemplo (3) | 3 gestores ficticios de la directiva (presidente, secretario, vocal), todos activos y sin contraseña utilizable |
 | Operación central (entrega final) | Reportar un problema y moderarlo (CU01, CU05) |
 
-> Nota: en este avance **no** se implementan contraseñas ni inicio de sesión (CU10). Si se agregan, nunca deben salir en la respuesta ni estar escritas en el repo.
+> Nota: la contraseña se recibe al crear, se guarda con hash y **nunca** sale en la respuesta. El inicio de sesión (CU10) no se implementa en este avance. Los datos de ejemplo se crean sin contraseña utilizable. No ejecutar `migrate` hasta que el modelo `Gestor` (#36) esté en `main`. La versión vigente de estas decisiones está en [DECISIONES.md](DECISIONES.md).
 
 ---
 
@@ -183,9 +184,9 @@ Preguntas del informe (Parte 2): (1) fragmento de `pipdeptree` con una dependenc
 ### Parte 3 · Módulo `Gestor`
 
 - **Vista sin reglas de negocio**: valida con el serializer y delega al servicio. POST responde **201** con encabezado `Location: /api/gestores/{id}`.
-- **Servicio**: crear, listar (filtro opcional por estado), obtener, actualizar, dar de baja (baja lógica: estado INACTIVO). Todo en `transaction.atomic`.
+- **Servicio**: crear, listar (filtro opcional por `activo`), obtener, actualizar, dar de baja (baja lógica: `activo = False`). Todo en `transaction.atomic`.
 - **Excepciones propias**: `NoEncontradoError` → 404, `ReglaNegocioError` → 409, ambas en formato ProblemDetail (`type`, `title`, `status`, `detail`). Validación fallida → 400.
-- **Sin números mágicos**: longitudes y estados como constantes o `TextChoices`.
+- **Sin números mágicos**: longitudes como constantes con nombre.
 
 Tabla de respuestas esperadas (mínimo 8; se escribe **antes** de probar; si algo no coincide se corrige el código, no la tabla):
 
@@ -198,7 +199,7 @@ Tabla de respuestas esperadas (mínimo 8; se escribe **antes** de probar; si alg
 | POST `/api/gestores` | Correo con formato inválido | 400 | |
 | POST `/api/gestores` | Correo repetido | 409 | |
 | PUT `/api/gestores/1` | Datos válidos | 200 | |
-| PATCH `/api/gestores/1/baja` | Hay otros gestores activos | 200, estado INACTIVO | |
+| PATCH `/api/gestores/1/baja` | Hay otros gestores activos | 200, `activo: false` | |
 | PATCH `/api/gestores/{último}/baja` | Último gestor activo (RN5) | 409 | |
 
 Preguntas del informe (Parte 3): ¿en qué capa está la regla de negocio y por qué no en la vista? ¿qué ventaja tiene devolver un serializer de salida en lugar del modelo?

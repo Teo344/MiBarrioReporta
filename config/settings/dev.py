@@ -16,3 +16,19 @@ DATABASES = {
         "NAME": BASE_DIR / "db.sqlite3",  # noqa: F405
     }
 }
+
+# Registros: en local se ve todo el detalle de la app gestores (DEBUG).
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {"format": "{levelname} {asctime} {name}: {message}", "style": "{"},
+    },
+    "handlers": {
+        "consola": {"class": "logging.StreamHandler", "formatter": "simple"},
+    },
+    "root": {"handlers": ["consola"], "level": "INFO"},
+    "loggers": {
+        "gestores": {"handlers": ["consola"], "level": "DEBUG", "propagate": False},
+    },
+}

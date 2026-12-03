@@ -16,3 +16,13 @@ DATABASES = {
 
 # Hash rápido solo para que las pruebas no tarden; producción usa PBKDF2 (valor por defecto).
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+# Registros: en pruebas solo se muestran advertencias y errores (WARNING).
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "consola": {"class": "logging.StreamHandler"},
+    },
+    "root": {"handlers": ["consola"], "level": "WARNING"},
+}

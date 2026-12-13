@@ -66,6 +66,8 @@ Con la aplicación en marcha:
 
 Para ver el árbol de dependencias: `pipdeptree`.
 
+Para ver la cobertura: `pytest --cov`. La integración continua ([ci.yml](.github/workflows/ci.yml)) ejecuta `check`, revisa que no falten migraciones y corre `pytest` con cobertura mínima de 70 % (RNF7) en cada pull request a `main`.
+
 ## Módulos
 
 | Módulo | Ruta | Operaciones | Estado |

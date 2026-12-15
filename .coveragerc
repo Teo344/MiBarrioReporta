@@ -1,0 +1,15 @@
+# Cobertura del código propio (RNF7: al menos 70 %).
+[run]
+source = .
+omit =
+    .venv/*
+    */tests/*
+    */migrations/*
+    manage.py
+    config/asgi.py
+    config/wsgi.py
+    config/settings/prod.py
+
+[report]
+show_missing = true
+skip_covered = true

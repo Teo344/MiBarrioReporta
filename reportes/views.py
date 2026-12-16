@@ -24,3 +24,22 @@ def reporte_creado(request):
     if not codigo:
         return redirect("reportes:reportar")
     return render(request, "reportes/creado.html", {"codigo": codigo})
+
+
+def consultar(request):
+    """Consulta de un reporte por su código (HU-04).
+
+    El código se envía por POST, igual que en `reportar`, para que no quede en la URL, en el historial
+    del navegador ni en los registros del servidor. La página no muestra los datos de contacto.
+    """
+    contexto = {"codigo": ""}
+    if request.method == "POST":
+        contexto["codigo"] = request.POST.get("codigo", "").strip().upper()[:20]
+        try:
+            reporte = services.consultar_por_codigo(contexto["codigo"])
+        except services.ReporteNoEncontrado as error:
+            contexto["error"] = str(error)
+        else:
+            contexto["reporte"] = reporte
+            contexto["historial"] = reporte.historial.all()
+    return render(request, "reportes/consulta.html", contexto)

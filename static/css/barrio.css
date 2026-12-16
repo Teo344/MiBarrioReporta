@@ -129,6 +129,28 @@ body:has(.reportar) .barra-dentro { max-width: none; margin: 0; }
 /* Tarjetas de otras pantallas (login): un borde, sin sombra blanda. */
 .card { border: var(--borde) solid var(--linea); border-radius: var(--radio); background: var(--papel); box-shadow: none !important; }
 
+/* Consulta por código (HU-04): ficha con el estado como señal y el historial en línea de tiempo. */
+.barra-nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.consulta { max-width: 720px; margin: 0 auto; }
+.consulta h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.05; }
+.consulta-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.consulta-form .campo-codigo { flex: 1 1 240px; }
+.consulta-form input { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.no-encontrado { border: var(--borde) solid var(--peligro); border-radius: var(--radio); padding: 16px 24px; margin-top: 24px; font-weight: 800; }
+.ficha { border: var(--borde) solid var(--linea); border-radius: var(--radio); background: var(--papel); padding: 24px; margin-top: 32px; }
+.ficha-codigo { font-weight: 800; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.estado { display: inline-block; background: var(--senal); color: var(--tinta); border: var(--borde) solid var(--tinta); border-radius: var(--radio);
+  padding: 4px 16px; font-weight: 800; font-size: 1.25rem; }
+.estado-rechazado { background: var(--papel); color: var(--peligro); border-color: var(--peligro); }
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px; margin: 24px 0 0; }
+.datos dt { font-size: .9375rem; color: var(--suave); font-weight: 600; }
+.datos dd { margin: 0; font-weight: 800; }
+.linea-tiempo { list-style: none; padding: 0; margin: 16px 0 0; border-left: var(--borde) solid var(--linea); }
+.linea-tiempo li { position: relative; padding: 0 0 24px 24px; }
+.linea-tiempo li::before { content: ""; position: absolute; left: -10px; top: 6px; width: 14px; height: 14px; background: var(--senal);
+  border: 2px solid var(--tinta); transform: rotate(45deg); }
+.linea-tiempo time { display: block; font-size: .9375rem; color: var(--suave); }
+
 @media (max-width: 991.98px) {
   .reportar { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .aviso { padding: 32px max(16px, 4vw); }

@@ -26,7 +26,7 @@
           <button type="submit" class="btn btn-barra">Cerrar sesión</button>
         </form>
       {% else %}
-        {% block enlace_barra %}<nav aria-label="Principal" class="barra-nav"><a class="barra-enlace" href="{% url 'reportes:reportar' %}">Reportar un problema</a><a class="barra-enlace" href="{% url 'reportes:consulta' %}">Consultar mi reporte</a></nav>{% endblock %}
+        {% block enlace_barra %}<nav aria-label="Principal" class="barra-nav"><a class="barra-enlace" href="{% url 'reportes:reportar' %}">Reportar un problema</a><a class="barra-enlace" href="{% url 'reportes:listado' %}">Ver reportes del barrio</a><a class="barra-enlace" href="{% url 'reportes:consulta' %}">Consultar mi reporte</a></nav>{% endblock %}
       {% endif %}
     </div>
   </header>

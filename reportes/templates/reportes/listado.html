@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes del barrio{% endblock %}
+{% block contenido %}
+<section class="listado">
+  <h1>Reportes del barrio</h1>
+  <p>Problemas que la directiva ya revisó y su avance. Nunca mostramos quién los reportó.</p>
+
+  <form method="get" class="filtros-listado" aria-label="Filtrar reportes">
+    <div>
+      <label for="f-calle" class="form-label">Calle</label>
+      <select id="f-calle" name="calle" class="form-select">
+        <option value="">Todas las calles</option>
+        {% for c in calles %}<option value="{{ c.pk }}"{% if c.pk == calle %} selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="f-categoria" class="form-label">Problema</label>
+      <select id="f-categoria" name="categoria" class="form-select">
+        <option value="">Todos los problemas</option>
+        {% for c in categorias %}<option value="{{ c.pk }}"{% if c.pk == categoria %} selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary px-4">Filtrar</button>
+    {% if calle or categoria %}<a class="btn btn-secundario px-4" href="{% url 'reportes:listado' %}">Quitar filtros</a>{% endif %}
+  </form>
+
+  {% if totales %}
+    <section class="totales" aria-labelledby="t-totales">
+      <h2 id="t-totales" class="h5">Reportes por calle</h2>
+      <ul>
+        {% for t in totales %}<li><span>{{ t.calle__nombre }}</span> <strong>{{ t.total }}</strong></li>{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if reportes %}
+    <ul class="lista-reportes">
+      {% for r in reportes %}
+        <li class="ficha">
+          <h2 class="h4">{{ r.categoria }} en {{ r.calle }}{% if r.interseccion %} y {{ r.interseccion }}{% endif %}</h2>
+          <p class="mb-2"><span class="estado estado-{{ r.estado }}">{{ r.get_estado_display }}</span></p>
+          <p class="mb-1">{{ r.referencia }}</p>
+          <p class="mb-2">{{ r.descripcion }}</p>
+          <p class="pie-ficha">Prioridad {{ r.get_prioridad_display }} · {{ r.apoyos }} apoyo{{ r.apoyos|pluralize }} · <time datetime="{{ r.creado|date:'c' }}">{{ r.creado|date:"j/m/Y" }}</time></p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vacio">Sin resultados.</p>
+  {% endif %}
+</section>
+{% endblock %}

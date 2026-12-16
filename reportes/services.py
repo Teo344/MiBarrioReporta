@@ -7,7 +7,7 @@ consulta `puede_cambiar_a` (RN4) y guarda el historial en la misma transacción 
 import logging
 
 from django.db import transaction
-from django.db.models import Case, IntegerField, Value, When
+from django.db.models import Case, Count, IntegerField, Value, When
 
 from reportes.domain import ORDEN_PRIORIDAD, Estado, puede_cambiar_a, transiciones_permitidas
 from reportes.models import HistorialEstado, Reporte
@@ -76,6 +76,15 @@ def listar_publicos(*, calle=None, categoria=None):
     if categoria is not None:
         reportes = reportes.filter(categoria=categoria)
     return reportes
+
+
+def totales_por_calle():
+    """Cuántos reportes públicos tiene cada calle, de más a menos (HU-07)."""
+    return (
+        Reporte.publicos.values("calle__nombre")
+        .annotate(total=Count("id"))
+        .order_by("-total", "calle__nombre")
+    )
 
 
 def listar_bandeja(*, estado=None):

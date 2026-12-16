@@ -142,9 +142,9 @@ body:has(.reportar) .barra-dentro { max-width: none; margin: 0; }
 .estado { display: inline-block; background: var(--senal); color: var(--tinta); border: var(--borde) solid var(--tinta); border-radius: var(--radio);
   padding: 4px 16px; font-weight: 800; font-size: 1.25rem; }
 .estado-rechazado { background: var(--papel); color: var(--peligro); border-color: var(--peligro); }
-.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px; margin: 24px 0 0; }
-.datos dt { font-size: .9375rem; color: var(--suave); font-weight: 600; }
-.datos dd { margin: 0; font-weight: 800; }
+.ficha .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px; margin: 24px 0 0; }
+.ficha .datos dt { font-size: .9375rem; color: var(--suave); font-weight: 600; }
+.ficha .datos dd { margin: 0; font-weight: 800; }
 .linea-tiempo { list-style: none; padding: 0; margin: 16px 0 0; border-left: var(--borde) solid var(--linea); }
 .linea-tiempo li { position: relative; padding: 0 0 24px 24px; }
 .linea-tiempo li::before { content: ""; position: absolute; left: -10px; top: 6px; width: 14px; height: 14px; background: var(--senal);

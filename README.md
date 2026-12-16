@@ -64,6 +64,7 @@ Con la aplicación en marcha:
 - Esquema OpenAPI: http://localhost:8000/api/schema/
 - Administración de Django: http://localhost:8000/admin/
 - Reportar un problema (vecino, sin cuenta): http://localhost:8000/reportar/
+- Consultar un reporte por su código (vecino): http://localhost:8000/consulta/
 - Panel de la directiva (requiere sesión; crea un gestor con `python manage.py createsuperuser`): http://localhost:8000/panel/
 
 Para ver el árbol de dependencias: `pipdeptree`.
@@ -75,7 +76,8 @@ Para ver la cobertura: `pytest --cov`. La integración continua ([ci.yml](.githu
 | Módulo | Ruta | Operaciones | Estado |
 |---|---|---|---|
 | Gestores (CU09) | `/api/gestores` | `GET` (filtro `?activo=true/false`), `GET /{id}`, `POST`, `PUT /{id}`, `PATCH /{id}/baja` | Disponible |
-| Reportes (CU01, HU-01) | `/reportar/` | Formulario del vecino; al enviar muestra el código de seguimiento en `/reportar/listo/` | Disponible |
+| Reportes (CU01, HU-01, HU-03) | `/reportar/` | Formulario del vecino; al enviar muestra el código de seguimiento en `/reportar/listo/`, con botón para copiarlo (HU-03) | Disponible |
+| Consulta (CU02, HU-04) | `/consulta/` | El vecino escribe su código y ve estado, prioridad, apoyos e historial, sin datos de contacto | Disponible |
 | Panel del gestor (CU05, CU06, HU-08, HU-10, HU-11) | `/panel/` | Inicio de sesión, bandeja por prioridad con filtro por estado, detalle con contacto y cambio de estado con comentario obligatorio | Disponible |
 
 Las decisiones del módulo (atributos, validaciones y reglas de negocio) están en [DECISIONES.md](docs/proceso/DECISIONES.md). Los errores se devuelven en formato ProblemDetail (RFC 7807): 400 si los datos no son válidos, 404 si el gestor no existe y 409 si se viola una regla de negocio (correo repetido o dar de baja al último gestor activo).

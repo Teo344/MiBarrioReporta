@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Consultar mi reporte{% endblock %}
+{% block contenido %}
+<section class="consulta">
+  <h1>Consulta tu reporte</h1>
+  <p>Escribe el código de 8 caracteres que recibiste al reportar.</p>
+
+  <form method="post" class="consulta-form" novalidate>
+    {% csrf_token %}
+    <div class="campo-codigo">
+      <label for="codigo" class="form-label">Código de seguimiento</label>
+      <input type="text" name="codigo" id="codigo" value="{{ codigo }}" class="form-control" maxlength="20"
+             autocomplete="off" autocapitalize="characters" spellcheck="false" required{% if error %} aria-invalid="true" aria-describedby="error-codigo"{% endif %}>
+    </div>
+    <button type="submit" class="btn btn-primary px-4">Consultar</button>
+  </form>
+
+  {% if error %}
+    <p class="no-encontrado" id="error-codigo" role="alert">{{ error }}</p>
+  {% endif %}
+
+  {% if reporte %}
+    <article class="ficha" aria-labelledby="titulo-ficha">
+      <p class="mb-1">Reporte <span class="ficha-codigo">{{ reporte.codigo }}</span></p>
+      <h2 id="titulo-ficha" class="h3">{{ reporte.categoria }} en {{ reporte.calle }}{% if reporte.interseccion %} y {{ reporte.interseccion }}{% endif %}</h2>
+      <p class="mb-0"><span class="estado estado-{{ reporte.estado }}">{{ reporte.get_estado_display }}</span></p>
+
+      <dl class="datos">
+        <div><dt>Prioridad</dt><dd>{{ reporte.get_prioridad_display }}</dd></div>
+        <div><dt>Apoyos de vecinos</dt><dd>{{ reporte.apoyos }}</dd></div>
+        <div><dt>Enviado</dt><dd>{{ reporte.creado|date:"j \d\e F \d\e Y" }}</dd></div>
+      </dl>
+
+      <h3 class="h5 mt-4">Historial</h3>
+      <ol class="linea-tiempo">
+        <li>
+          <strong>Enviado</strong> · quedó Pendiente de revisión
+          <time datetime="{{ reporte.creado|date:'c' }}">{{ reporte.creado|date:"j/m/Y H:i" }}</time>
+        </li>
+        {% for cambio in historial %}
+          <li>
+            <strong>{{ cambio.get_estado_nuevo_display }}</strong>{% if cambio.comentario %} · {{ cambio.comentario }}{% endif %}
+            <time datetime="{{ cambio.fecha|date:'c' }}">{{ cambio.fecha|date:"j/m/Y H:i" }}</time>
+          </li>
+        {% endfor %}
+      </ol>
+    </article>
+  {% endif %}
+</section>
+{% endblock %}

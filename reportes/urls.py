@@ -8,4 +8,5 @@ app_name = "reportes"
 urlpatterns = [
     path("reportar/", views.reportar, name="reportar"),
     path("reportar/listo/", views.reporte_creado, name="creado"),
+    path("consulta/", views.consultar, name="consulta"),
 ]

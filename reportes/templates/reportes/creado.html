@@ -10,7 +10,37 @@
       <p class="codigo" id="codigo">{{ codigo }}</p>
     </div>
   </div>
+  <div>
+    <button type="button" class="btn btn-primary px-4" id="copiar-codigo" data-codigo="{{ codigo }}">Copiar código</button>
+    <p class="mt-2 mb-4 fw-bold" id="copiado" role="status" aria-live="polite"></p>
+  </div>
   <p>Primero la directiva lo revisa. Si lo aprueba, aparece en el listado del barrio.</p>
   <a class="btn btn-secundario mt-2 px-4" href="{% url 'reportes:reportar' %}">Reportar otro problema</a>
 </section>
+<script>
+  // HU-03: copia el código al portapapeles. Si el navegador no permite el portapapeles
+  // (por ejemplo, sin HTTPS), selecciona el código para que el vecino lo copie a mano.
+  (function () {
+    const boton = document.getElementById("copiar-codigo");
+    const aviso = document.getElementById("copiado");
+    const codigo = document.getElementById("codigo");
+    function seleccionar() {
+      const rango = document.createRange();
+      rango.selectNodeContents(codigo);
+      const seleccion = window.getSelection();
+      seleccion.removeAllRanges();
+      seleccion.addRange(rango);
+    }
+    boton.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(boton.dataset.codigo);
+        boton.textContent = "Código copiado";
+        aviso.textContent = "Listo, pégalo donde quieras guardarlo.";
+      } catch (error) {
+        seleccionar();
+        aviso.textContent = "Tu navegador no dejó copiar. El código quedó seleccionado: cópialo con Ctrl + C o manteniéndolo presionado.";
+      }
+    });
+  })();
+</script>
 {% endblock %}

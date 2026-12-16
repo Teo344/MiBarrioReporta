@@ -32,6 +32,7 @@
   </header>
   {% block cuerpo %}
     <main id="contenido" class="container py-4 py-lg-5">
+      {% for mensaje in messages %}<div class="aviso-listo" role="status">{{ mensaje }}</div>{% endfor %}
       {% block contenido %}{% endblock %}
     </main>
   {% endblock %}

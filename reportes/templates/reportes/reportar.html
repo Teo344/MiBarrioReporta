@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block titulo %}Reportar un problema{% endblock %}
+{% block contenido %}
+<div class="row g-4 g-lg-5">
+  <div class="col-lg-5">
+    <section class="intro">
+      <h1 class="mb-3">Reporta un problema del barrio</h1>
+      <p class="mb-4">No necesitas cuenta. Toma unos dos minutos.</p>
+      <ol>
+        <li>Cuéntanos qué pasa y dónde.</li>
+        <li>Recibes un código para seguir tu reporte.</li>
+        <li>La directiva lo revisa antes de publicarlo en el listado del barrio.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="col-lg-7">
+    {% if form.errors %}
+      <div class="alert alert-danger" role="alert" tabindex="-1" id="resumen-errores">
+        No pudimos guardar el reporte. Revisa los campos marcados en rojo.
+        {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <fieldset class="bloque">
+        <legend>{{ form.categoria.label }}</legend>
+        <div class="categorias" role="radiogroup" aria-label="{{ form.categoria.label }}"{% if form.categoria.errors %} aria-invalid="true"{% endif %}>
+          {% for opcion in form.categoria %}
+            <input type="radio" class="btn-check" name="{{ opcion.data.name }}" id="{{ opcion.id_for_label }}"
+                   value="{{ opcion.data.value }}" autocomplete="off"{% if opcion.data.selected %} checked{% endif %}>
+            <label class="btn btn-outline-primary" for="{{ opcion.id_for_label }}">{{ opcion.choice_label }}</label>
+          {% empty %}
+            <p class="text-body-secondary mb-0">Todavía no hay categorías activas. Pide a la directiva que las cargue.</p>
+          {% endfor %}
+        </div>
+        {% for error in form.categoria.errors %}<div class="error-campo">{{ error }}</div>{% endfor %}
+      </fieldset>
+
+      <fieldset class="bloque">
+        <legend>¿Dónde está?</legend>
+        <div class="row g-3">
+          <div class="col-md-6">{% include "_campo.html" with campo=form.calle %}</div>
+          <div class="col-md-6">{% include "_campo.html" with campo=form.interseccion %}</div>
+        </div>
+        {% include "_campo.html" with campo=form.referencia %}
+      </fieldset>
+
+      <fieldset class="bloque">
+        <legend>Cuéntanos qué pasa</legend>
+        {% include "_campo.html" with campo=form.descripcion %}
+        <div class="form-text text-end mt-n2" id="contador" aria-live="polite"></div>
+      </fieldset>
+
+      <fieldset class="bloque">
+        <legend>Tus datos de contacto <span class="fw-normal text-body-secondary fs-6">(opcional)</span></legend>
+        <p class="form-text mt-0 mb-3">Solo los ve la directiva, por si necesita más detalles. Nunca se publican.</p>
+        <div class="row g-3">
+          <div class="col-md-6">{% include "_campo.html" with campo=form.contacto_nombre %}</div>
+          <div class="col-md-6">{% include "_campo.html" with campo=form.contacto_telefono %}</div>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-acento btn-lg w-100 mt-4">Enviar reporte</button>
+    </form>
+  </div>
+</div>
+
+<script>
+{
+  const campo = document.getElementById("{{ form.descripcion.auto_id }}");
+  const contador = document.getElementById("contador");
+  const min = {{ form.descripcion.field.min_length|default:20 }}, max = {{ form.descripcion.field.max_length|default:500 }};
+  const contar = () => {
+    const n = campo.value.length;
+    contador.textContent = n < min ? `${n} de ${max} · faltan ${min - n} caracteres` : `${n} de ${max}`;
+  };
+  campo.addEventListener("input", contar);
+  contar();
+  document.getElementById("resumen-errores")?.focus();
+}
+</script>
+{% endblock %}

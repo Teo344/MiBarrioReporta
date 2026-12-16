@@ -1,0 +1,58 @@
+/* Estilos comunes de Mi Barrio Reporta sobre Bootstrap 5.3.
+   Azul de la barra: identidad del barrio. Naranja: color de señal vial, solo para la acción principal.
+   Claro y oscuro se eligen con data-bs-theme (ver templates/base.html). */
+:root {
+  --barrio: #1b3fae;
+  --barrio-osc: #142f84;
+  --acento: #f26a1b;
+  --acento-osc: #d4550c;
+  --bs-font-sans-serif: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+[data-bs-theme="light"] { --bs-body-bg: #fff; --bs-tertiary-bg: #f2f4f8; }
+[data-bs-theme="dark"] { --bs-body-bg: #10131a; --bs-tertiary-bg: #1a1f2a; --barrio: #2a52cc; }
+
+body { font-size: 1rem; line-height: 1.55; }
+h1 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+
+.barra { background: var(--barrio); color: #fff; }
+.barra .navbar-brand { color: #fff; font-weight: 700; }
+
+/* Botones: la acción principal en naranja; azul para el resto. */
+.btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }
+.btn-sm { min-height: 36px; }
+.btn-acento { --bs-btn-color: #1a1006; --bs-btn-bg: var(--acento); --bs-btn-border-color: var(--acento);
+  --bs-btn-hover-color: #1a1006; --bs-btn-hover-bg: var(--acento-osc); --bs-btn-hover-border-color: var(--acento-osc);
+  --bs-btn-active-bg: var(--acento-osc); --bs-btn-active-color: #1a1006; --bs-btn-focus-shadow-rgb: 242, 106, 27; }
+.btn-primary { --bs-btn-bg: var(--barrio); --bs-btn-border-color: var(--barrio);
+  --bs-btn-hover-bg: var(--barrio-osc); --bs-btn-hover-border-color: var(--barrio-osc); --bs-btn-active-bg: var(--barrio-osc); }
+
+/* Campos: 44 px de alto y 16 px de letra (el iPhone no hace zoom). */
+.form-control, .form-select { min-height: 44px; font-size: 1rem; }
+.form-label { font-weight: 600; margin-bottom: .35rem; }
+[aria-invalid="true"] { border-color: var(--bs-form-invalid-border-color); }
+.error-campo { color: var(--bs-form-invalid-color); font-size: .875rem; font-weight: 600; margin-top: .3rem; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+/* Introducción al lado del formulario. */
+.intro { background: var(--barrio); color: #fff; border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2.25rem); }
+.intro h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.intro ol { padding-left: 1.2rem; margin: 0; }
+.intro li + li { margin-top: .6rem; }
+
+/* Categorías como opciones grandes en lugar de un menú desplegable. */
+.categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: .5rem; }
+.categorias label { min-height: 56px; width: 100%; justify-content: flex-start; text-align: left; }
+.btn-check:checked + .btn-outline-primary { background: var(--barrio); border-color: var(--barrio); color: #fff; }
+.btn-outline-primary { --bs-btn-color: var(--bs-body-color); --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-bg: var(--bs-tertiary-bg); --bs-btn-hover-color: var(--bs-body-color); --bs-btn-hover-border-color: var(--barrio); }
+
+.bloque { border: 1px solid var(--bs-border-color); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.bloque + .bloque { margin-top: 1rem; }
+.bloque legend { font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; }
+
+/* Código de seguimiento grande y fácil de dictar. */
+.codigo { font: 700 clamp(2rem, 8vw, 3.25rem)/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em;
+  background: var(--bs-tertiary-bg); border: 2px dashed var(--barrio); border-radius: .75rem; padding: 1rem 1.25rem;
+  display: inline-block; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

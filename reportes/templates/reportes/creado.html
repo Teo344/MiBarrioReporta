@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Reporte enviado{% endblock %}
+{% block contenido %}
+<section class="text-center mx-auto" style="max-width: 36rem">
+  <h1 class="mb-3">¡Gracias! Recibimos tu reporte</h1>
+  <p class="mb-4">Guarda este código. Con él puedes consultar cómo avanza tu reporte.</p>
+  <p class="codigo mb-4" id="codigo">{{ codigo }}</p>
+  <p class="text-body-secondary">La directiva lo revisará antes de publicarlo en el listado del barrio.</p>
+  <a class="btn btn-primary mt-3" href="{% url 'reportes:reportar' %}">Reportar otro problema</a>
+</section>
+{% endblock %}

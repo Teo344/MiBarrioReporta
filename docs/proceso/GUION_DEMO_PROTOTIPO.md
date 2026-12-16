@@ -83,6 +83,55 @@ Ventana privada, en el mismo reporte:
 - Resume lo visto: HU-01, 03, 04, 07, 08, 10 y 11, más las reglas RN1 (solo se publica lo aprobado), RN4 (transiciones permitidas) y RNF3 (el contacto nunca es público).
 - Lo que queda para v1.0: fotos (HU-02), reportes parecidos (HU-05), apoyos (HU-06), duplicados (HU-12), pantallas de catálogos (HU-13), avisos (HU-15) y mapa (HU-16).
 
+## Métricas de las pruebas
+
+Datos de `main` al 15/12/2026, después de fusionar el paso 8 (#68). Se obtienen con `pytest --cov`.
+
+### Qué tipos de prueba tenemos
+
+| Tipo | Qué comprueba | Archivos | Pruebas |
+|---|---|---|---|
+| Unitarias de dominio | RN1, RN2 y RN4 como funciones puras, sin base de datos | `reportes/tests/test_dominio.py` | 59 |
+| Modelos y validaciones | Campos obligatorios, límites (descripción de 20 a 500), nombres únicos, códigos sin repetir y salida de la API sin datos internos | `test_catalogos.py`, `test_modelo.py`, `test_modelos.py`, `test_serializers.py` | 60 |
+| Servicios | Reglas de negocio con base de datos: crear reportes, cambiar estado con historial, correo único y no dar de baja al último gestor (RN5) | `test_servicio.py`, `test_servicios.py` | 34 |
+| Integración HTTP | Cada criterio de aceptación por pantalla o por API: códigos 200, 302, 400, 404 y 409, mensajes de error y sesión | `test_api.py`, `test_humo.py`, `test_login.py`, `test_panel_reportes.py`, `test_vista_reportar.py`, `test_codigo_seguimiento.py`, `test_consulta.py`, `test_listado.py` | 78 |
+| Extremo a extremo y privacidad | El flujo completo de la demo y que ninguna vista pública muestre el contacto (RNF3) | `reportes/tests/test_prototipo.py` | 2 |
+| **Total** | | | **233** |
+
+### Qué medimos
+
+| Métrica | Valor | Meta | Cómo se mide |
+|---|---|---|---|
+| Pruebas aprobadas | 233 de 233 | 100 % | `pytest` |
+| Cobertura de líneas | 98 % (575 líneas, 12 sin cubrir) | Al menos 70 % (RNF7) | `pytest --cov` |
+| Tiempo de la suite | Unos 2 segundos | Menos de 1 minuto, para correrla en cada cambio | Salida de `pytest` |
+| Integración continua | Verde en cada PR | Ningún PR se fusiona en rojo | Pestaña **Actions** de GitHub (cada ejecución tarda unos 25 segundos) |
+| Criterios de aceptación con prueba | Todos los de HU-01, 03, 04, 07, 08, 10 y 11 | Todos | Tabla de trazabilidad |
+
+### Trazabilidad: de la historia a la prueba
+
+| Historia o regla | Dónde se prueba |
+|---|---|
+| HU-01 Reportar sin cuenta | `reportes/tests/test_vista_reportar.py` |
+| HU-03 Código de seguimiento | `test_codigo_seguimiento.py` y, para los 1000 códigos sin repetir, `test_modelos.py` |
+| HU-04 Consultar por código | `reportes/tests/test_consulta.py` |
+| HU-07 Reportes del barrio | `reportes/tests/test_listado.py` |
+| HU-08 Iniciar sesión | `gestores/tests/test_login.py` |
+| HU-10 y HU-11 Bandeja y avance | `gestores/tests/test_panel_reportes.py` |
+| CU09 Administrar gestores (API) | `gestores/tests/test_api.py`, `test_servicio.py` y `test_serializers.py` |
+| RN1, RN2 y RN4 | `reportes/tests/test_dominio.py` |
+| RNF3 Privacidad del contacto | `reportes/tests/test_prototipo.py` |
+| RNF7 Cobertura mínima | Paso de la CI que falla con menos de 70 % |
+
+### Cómo mostrarlo en vivo (2 minutos)
+
+1. `pytest` en la terminal: deben salir las 233 en verde.
+2. `pytest -v reportes/tests/test_consulta.py`: cada línea es un criterio con nombre legible, por ejemplo `test_rechazo_codigo_inexistente_muestra_el_mensaje_y_ningun_otro_dato`.
+3. `pytest --cov`: la cobertura total y las pocas líneas sin cubrir.
+4. En GitHub, pestaña **Actions**: el historial de ejecuciones en verde, una por cada PR.
+
+Qué contar: las pruebas de dominio dan seguridad sobre las reglas sin depender de la base de datos; las de integración prueban lo que ve el usuario, y la CI impide fusionar algo que rompa una regla o baje la cobertura.
+
 ## Si algo falla
 
 | Síntoma | Qué hacer |

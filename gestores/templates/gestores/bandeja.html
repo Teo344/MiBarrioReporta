@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Bandeja{% endblock %}
+{% block contenido %}
+<h1 class="panel-titulo">Bandeja de reportes</h1>
+<p class="nota-panel">Primero los urgentes y, dentro de cada prioridad, los más antiguos.</p>
+
+<nav class="filtros" aria-label="Filtrar por estado">
+  {% for valor, nombre in estados %}
+    <a href="?estado={{ valor }}" class="filtro"{% if estado == valor %} aria-current="page"{% endif %}>{{ nombre }}</a>
+  {% endfor %}
+  <a href="?estado={{ todos }}" class="filtro"{% if estado == todos %} aria-current="page"{% endif %}>Todos</a>
+</nav>
+
+{% if reportes %}
+  <div class="table-responsive">
+    <table class="table tabla-bandeja align-middle">
+      <thead>
+        <tr><th scope="col">Código</th><th scope="col">Problema</th><th scope="col">Dónde</th><th scope="col">Prioridad</th><th scope="col">Estado</th><th scope="col">Recibido</th></tr>
+      </thead>
+      <tbody>
+        {% for r in reportes %}
+          <tr>
+            <td><a class="enlace-codigo" href="{% url 'panel:detalle' r.codigo %}">{{ r.codigo }}</a></td>
+            <td>{{ r.categoria }}</td>
+            <td>{{ r.calle }}</td>
+            <td><span class="prioridad prioridad-{{ r.prioridad }}">{{ r.get_prioridad_display }}</span></td>
+            <td>{{ r.get_estado_display }}</td>
+            <td><time datetime="{{ r.creado|date:'c' }}">{{ r.creado|date:"d/m/Y H:i" }}</time></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="vacio">No hay reportes en este estado.</p>
+{% endif %}
+{% endblock %}

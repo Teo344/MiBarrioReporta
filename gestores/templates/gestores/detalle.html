@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titulo %}Reporte {{ reporte.codigo }}{% endblock %}
+{% block contenido %}
+<p><a class="volver" href="{% url 'panel:bandeja' %}">← Volver a la bandeja</a></p>
+<h1 class="panel-titulo">Reporte {{ reporte.codigo }}</h1>
+<p class="nota-panel">
+  <span class="prioridad prioridad-{{ reporte.prioridad }}">{{ reporte.get_prioridad_display }}</span>
+  Estado: <strong>{{ reporte.get_estado_display }}</strong> · Recibido el {{ reporte.creado|date:"d/m/Y H:i" }}
+</p>
+
+<div class="detalle">
+  <section class="card p-4" aria-labelledby="t-datos">
+    <h2 id="t-datos" class="h5">Qué reportaron</h2>
+    <dl class="datos">
+      <dt>Problema</dt><dd>{{ reporte.categoria }}</dd>
+      <dt>Calle</dt><dd>{{ reporte.calle }}{% if reporte.interseccion %} y {{ reporte.interseccion }}{% endif %}</dd>
+      <dt>Referencia</dt><dd>{{ reporte.referencia }}</dd>
+      <dt>Descripción</dt><dd>{{ reporte.descripcion }}</dd>
+      <dt>Apoyos</dt><dd>{{ reporte.apoyos }}</dd>
+    </dl>
+    <h2 class="h5 mt-4">Contacto <small class="text-body-secondary">(solo lo ve la directiva)</small></h2>
+    {% if reporte.contacto_nombre or reporte.contacto_telefono %}
+      <dl class="datos">
+        <dt>Nombre</dt><dd>{{ reporte.contacto_nombre|default:"—" }}</dd>
+        <dt>Teléfono</dt><dd>{{ reporte.contacto_telefono|default:"—" }}</dd>
+      </dl>
+    {% else %}
+      <p>El vecino no dejó datos de contacto.</p>
+    {% endif %}
+  </section>
+
+  <section class="card p-4" aria-labelledby="t-estado">
+    <h2 id="t-estado" class="h5">Cambiar el estado</h2>
+    {% if transiciones %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <label for="comentario" class="form-label">Comentario</label>
+        <textarea id="comentario" name="comentario" rows="4" class="form-control" required
+                  aria-describedby="comentario-ayuda{% if error %} comentario-error{% endif %}"
+                  {% if error %}aria-invalid="true"{% endif %}>{{ comentario }}</textarea>
+        {% if error %}<p id="comentario-error" class="error-campo">{{ error }}</p>{% endif %}
+        <p id="comentario-ayuda" class="form-text">Es obligatorio. El vecino lo verá al consultar su código.</p>
+        <div class="acciones-estado">
+          {% for t in transiciones %}
+            <button type="submit" name="estado" value="{{ t.value }}"
+                    class="btn {% if t.value == 'rechazado' %}btn-secundario{% else %}btn-primary{% endif %}">Pasar a {{ t.label }}</button>
+          {% endfor %}
+        </div>
+      </form>
+    {% else %}
+      <p>{{ reporte.get_estado_display }} es un estado final: ya no admite cambios.</p>
+    {% endif %}
+
+    <h2 class="h5 mt-4">Historial</h2>
+    {% if historial %}
+      <ol class="historial">
+        {% for h in historial %}
+          <li>
+            <strong>{{ h.get_estado_anterior_display }} → {{ h.get_estado_nuevo_display }}</strong>
+            <span class="text-body-secondary">{{ h.fecha|date:"d/m/Y H:i" }} · {{ h.gestor.nombre }}</span>
+            <p class="mb-0">{{ h.comentario }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>Todavía no tiene cambios de estado.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

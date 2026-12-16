@@ -141,3 +141,27 @@ body:has(.reportar) .barra-dentro { max-width: none; margin: 0; }
   * { transition-duration: 0ms !important; }
   .btn:active, .categoria label:active { transform: none; }
 }
+
+/* ---------- Panel del gestor (HU-10, HU-11) ---------- */
+.panel-titulo { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 8px; }
+.nota-panel { color: var(--suave); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.aviso-listo { background: var(--senal); color: var(--tinta); border: var(--borde) solid var(--tinta); border-radius: var(--radio); padding: 12px 16px; font-weight: 800; margin-bottom: 24px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.filtro { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--linea); border-radius: var(--radio); color: var(--linea); font-weight: 600; text-decoration: none; }
+.filtro[aria-current="page"] { background: var(--tinta); color: var(--senal); border-color: var(--tinta); }
+.tabla-bandeja { --bs-table-bg: var(--papel); border: var(--borde) solid var(--linea); }
+.tabla-bandeja th { font-weight: 800; white-space: nowrap; }
+.enlace-codigo { font-weight: 800; color: var(--linea); letter-spacing: .05em; min-height: 44px; display: inline-flex; align-items: center; }
+.prioridad { display: inline-block; padding: 2px 10px; border-radius: var(--radio); font-weight: 800; font-size: .875rem; border: 2px solid var(--linea); }
+.prioridad-urgente { background: var(--peligro); color: #fff; border-color: var(--peligro); }
+.prioridad-alta { background: var(--senal); color: var(--tinta); border-color: var(--tinta); }
+.vacio { padding: 32px; border: 2px dashed var(--linea); border-radius: var(--radio); text-align: center; color: var(--suave); }
+.volver { color: var(--linea); font-weight: 600; }
+.detalle { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 24px; align-items: start; }
+.datos { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+.datos dt { font-weight: 800; }
+.datos dd { margin: 0; overflow-wrap: anywhere; }
+.acciones-estado { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.historial { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.historial li { border-left: var(--borde) solid var(--senal-osc); padding-left: 12px; display: grid; gap: 2px; }
+[data-bs-theme="dark"] .prioridad-urgente { color: var(--tinta); }

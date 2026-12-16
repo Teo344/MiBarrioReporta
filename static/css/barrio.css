@@ -187,3 +187,15 @@ body:has(.reportar) .barra-dentro { max-width: none; margin: 0; }
 .historial { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
 .historial li { border-left: var(--borde) solid var(--senal-osc); padding-left: 12px; display: grid; gap: 2px; }
 [data-bs-theme="dark"] .prioridad-urgente { color: var(--tinta); }
+
+/* ---------- Listado público (HU-07) ---------- */
+.listado { max-width: 880px; margin: 0 auto; }
+.listado h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.05; }
+.filtros-listado { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 24px 0; }
+.filtros-listado > div { flex: 1 1 220px; }
+.totales ul { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.totales li { border: 2px solid var(--linea); border-radius: var(--radio); padding: 6px 12px; display: flex; gap: 8px; }
+.lista-reportes { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.lista-reportes .ficha { margin-top: 0; }
+.lista-reportes p { overflow-wrap: anywhere; }
+.pie-ficha { color: var(--suave); font-size: .9375rem; margin: 0; }

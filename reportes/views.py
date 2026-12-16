@@ -1,6 +1,7 @@
 """Vistas del vecino (MTV). Solo llaman a los servicios: no guardan ni cambian estados por su cuenta."""
 from django.shortcuts import redirect, render
 
+from catalogos.models import Calle, Categoria
 from reportes import services
 from reportes.forms import ReporteForm
 
@@ -43,3 +44,31 @@ def consultar(request):
             contexto["reporte"] = reporte
             contexto["historial"] = reporte.historial.all()
     return render(request, "reportes/consulta.html", contexto)
+
+
+def _id_o_none(valor):
+    """Convierte el filtro de la URL en un id; cualquier otra cosa se ignora."""
+    return int(valor) if valor and valor.isdigit() else None
+
+
+def listado(request):
+    """Reportes del barrio aprobados en adelante, con filtros por calle y categoría (HU-07, RN1).
+
+    No muestra datos de contacto (RNF3). Los filtros van por GET: no son datos personales.
+    """
+    calle = _id_o_none(request.GET.get("calle"))
+    categoria = _id_o_none(request.GET.get("categoria"))
+    # shortcut: sin paginación, agregarla cuando el barrio pase de unos cientos de reportes públicos.
+    reportes = services.listar_publicos(calle=calle, categoria=categoria).select_related("interseccion")
+    return render(
+        request,
+        "reportes/listado.html",
+        {
+            "reportes": reportes,
+            "totales": services.totales_por_calle(),
+            "calles": Calle.activos.all(),
+            "categorias": Categoria.activos.all(),
+            "calle": calle,
+            "categoria": categoria,
+        },
+    )

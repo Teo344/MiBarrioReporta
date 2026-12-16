@@ -1,0 +1,143 @@
+/* Mi Barrio Reporta · dirección «Señal de prevención».
+   Amarillo reflectivo y tinta negra como las señales viales preventivas; paneles blancos para trabajar.
+   Firma: cada categoría es un rombo de prevención con su pictograma. Retícula de 8 px.
+   Claro y oscuro con data-bs-theme (templates/base.html). */
+:root {
+  --senal: #ffc20e;
+  --senal-osc: #e5ab00;
+  --tinta: #111111;
+  --papel: #ffffff;
+  --fondo: #f6f4ee;
+  --linea: #111111;
+  --suave: #4a4a44;
+  --peligro: #c8102e;
+  --radio: 6px;
+  --borde: 3px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --bs-font-sans-serif: "Overpass", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-body-font-size: 1.0625rem;
+}
+[data-bs-theme="light"] { --bs-body-bg: var(--fondo); --bs-body-color: var(--tinta); }
+[data-bs-theme="dark"] {
+  --papel: #1b1b19; --fondo: #0f0f0e; --linea: #f2efe6; --suave: #c9c5b8; --peligro: #ff6b6b;
+  --bs-body-bg: var(--fondo); --bs-body-color: #f2efe6;
+}
+
+body { line-height: 1.55; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--senal); color: var(--tinta); }
+h1, h2, legend { font-weight: 800; letter-spacing: -0.01em; }
+
+/* Foco visible en todo: anillo negro con halo amarillo (se ve sobre blanco, amarillo y negro). */
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 7px var(--senal); }
+.saltar { position: absolute; z-index: 10; top: 8px; left: 8px; background: var(--senal); color: var(--tinta); padding: 8px 16px; font-weight: 800; }
+
+/* Barra superior */
+.barra { background: var(--tinta); color: #fff; }
+.barra-dentro { max-width: 1280px; margin: 0 auto; min-height: 64px; padding: 8px max(16px, 4vw); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.marca { color: var(--senal); font-weight: 800; font-size: 1.25rem; display: inline-flex; align-items: center; gap: 12px; }
+.marca-rombo { width: 16px; height: 16px; background: var(--senal); transform: rotate(45deg); flex: none; }
+.barra-enlace { color: #fff; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 3px solid transparent; }
+.barra-sesion { display: flex; align-items: center; gap: 16px; }
+/* En la página de reportar, la marca se alinea con el texto del panel amarillo. */
+body:has(.reportar) .barra-dentro { max-width: none; margin: 0; }
+.btn-barra { --bs-btn-color: #fff; --bs-btn-border-color: #fff; --bs-btn-hover-bg: #fff; --bs-btn-hover-color: var(--tinta); border-width: 2px; }
+
+/* Botones: un solo sistema. Principal negro con letra amarilla. */
+.btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; border-radius: var(--radio);
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn-primary, .btn-accion { --bs-btn-bg: var(--tinta); --bs-btn-color: var(--senal); --bs-btn-border-color: var(--tinta);
+  --bs-btn-hover-bg: #2b2b2b; --bs-btn-hover-color: var(--senal); --bs-btn-hover-border-color: #2b2b2b;
+  --bs-btn-active-bg: var(--tinta); --bs-btn-active-color: var(--senal); --bs-btn-active-border-color: var(--tinta); border-width: var(--borde); }
+[data-bs-theme="dark"] .btn-primary, [data-bs-theme="dark"] .btn-accion { --bs-btn-bg: var(--senal); --bs-btn-color: var(--tinta); --bs-btn-border-color: var(--senal);
+  --bs-btn-hover-bg: var(--senal-osc); --bs-btn-hover-color: var(--tinta); --bs-btn-hover-border-color: var(--senal-osc);
+  --bs-btn-active-bg: var(--senal); --bs-btn-active-color: var(--tinta); }
+.btn-accion { font-size: 1.25rem; min-height: 60px; width: 100%; }
+.btn-secundario { --bs-btn-color: var(--linea); --bs-btn-border-color: var(--linea); --bs-btn-hover-bg: var(--linea); --bs-btn-hover-color: var(--papel); border-width: var(--borde); }
+
+/* Campos */
+.form-label { font-weight: 800; margin-bottom: 8px; }
+.form-control, .form-select { min-height: 48px; font-size: 1.0625rem; background-color: var(--papel); color: inherit;
+  border: 2px solid var(--linea); border-radius: var(--radio); transition: box-shadow 150ms ease; }
+.form-control:focus, .form-select:focus { border-color: var(--linea); }
+.form-control::placeholder { color: var(--suave); opacity: .8; }
+.form-text { color: var(--suave); }
+[aria-invalid="true"] { border-color: var(--peligro) !important; border-width: 3px; }
+.error-campo { color: var(--peligro); font-size: .9375rem; font-weight: 800; margin-top: 8px; display: flex; gap: 8px; align-items: baseline; }
+.error-campo::before { content: ""; flex: none; width: 10px; height: 10px; background: currentColor; transform: rotate(45deg) translateY(-1px); }
+
+/* Página de reportar: panel amarillo a la izquierda, formulario a la derecha. */
+.reportar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); min-height: calc(100dvh - 64px); }
+.aviso { background: var(--senal); color: var(--tinta); padding: 64px max(32px, 4vw) 48px; display: flex; flex-direction: column; gap: 24px; }
+.aviso-pegado { position: sticky; top: 32px; display: flex; flex-direction: column; gap: 24px; }
+.aviso h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.02; margin: 0; max-width: 12ch; }
+.aviso .promesa { font-size: 1.25rem; font-weight: 600; margin: 0; max-width: 28ch; }
+.pasos { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 16px; counter-reset: paso; max-width: 34ch; }
+.pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: center; font-weight: 600; counter-increment: paso; }
+.pasos li::before { content: counter(paso); width: 40px; height: 40px; border: var(--borde) solid var(--tinta); border-radius: var(--radio);
+  display: grid; place-items: center; font-weight: 800; }
+.rombo-grande { width: 112px; height: 112px; margin: 24px 0 0 24px; background: var(--senal); border: 6px solid var(--tinta); border-radius: 10px;
+  outline: 4px solid var(--senal); transform: rotate(45deg); display: grid; place-items: center; }
+.rombo-grande svg { transform: rotate(-45deg); width: 52px; height: 52px; }
+
+.hoja { background: var(--papel); padding: 48px max(24px, 4vw) 64px; }
+.hoja-dentro { max-width: 760px; }
+.resumen-errores { border: var(--borde) solid var(--peligro); border-radius: var(--radio); padding: 16px 24px; margin-bottom: 32px; font-weight: 600; }
+.resumen-errores strong { display: block; font-weight: 800; }
+
+.bloque { border: 0; padding: 0; margin: 0 0 40px; min-width: 0; }
+.bloque legend { font-size: 1.375rem; margin-bottom: 16px; }
+.bloque legend small { font-size: 1rem; font-weight: 600; color: var(--suave); }
+.nota { color: var(--suave); margin: -8px 0 16px; }
+
+/* Firma: categorías como señales de prevención. */
+.categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(152px, 100%), 1fr)); gap: 12px; }
+.categoria { position: relative; }
+.categoria input { position: absolute; opacity: 0; pointer-events: none; }
+.categoria label { min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  border: var(--borde) solid var(--linea); border-radius: var(--radio); font-weight: 800; font-size: 1.0625rem; cursor: pointer; text-align: center; padding: 16px 8px;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease; user-select: none; }
+.categoria label:active { transform: scale(0.97); }
+.senal { width: 56px; height: 56px; background: var(--senal); border: var(--borde) solid var(--tinta); border-radius: 5px; transform: rotate(45deg);
+  display: grid; place-items: center; color: var(--tinta); }
+.senal svg { width: 30px; height: 30px; transform: rotate(-45deg); }
+.categoria input:checked + label { background: var(--tinta); color: var(--senal); border-color: var(--tinta); }
+[data-bs-theme="dark"] .categoria input:checked + label { background: var(--senal); color: var(--tinta); border-color: var(--senal); }
+.categoria input:focus-visible + label { outline: 3px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 7px var(--senal); }
+.categorias[aria-invalid="true"] .categoria label { border-color: var(--peligro); }
+@media (hover: hover) and (pointer: fine) {
+  .categoria input:not(:checked) + label:hover { background: color-mix(in srgb, var(--senal) 22%, var(--papel)); }
+  .barra-enlace:hover { border-bottom-color: var(--senal); }
+}
+
+/* Medidor de la descripción: cuánto cabe (20 a 500). */
+.medidor { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.medidor-barra { flex: 1; height: 6px; background: color-mix(in srgb, var(--linea) 18%, transparent); border-radius: 3px; overflow: hidden; position: relative; }
+.medidor-relleno { position: absolute; inset: 0; background: var(--linea); transform-origin: left; transform: scaleX(0); transition: transform 150ms var(--ease-out); }
+.medidor[data-estado="ok"] .medidor-relleno { background: var(--senal-osc); }
+.medidor-texto { font-size: .9375rem; color: var(--suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Página del código: panel de señal informativa. */
+.listo { max-width: 640px; margin: 0 auto; text-align: center; padding: 32px 0; }
+.listo h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+.panel-codigo { display: inline-block; background: var(--senal); color: var(--tinta); border-radius: 12px; padding: 8px; margin: 24px 0; }
+.panel-codigo-dentro { border: 4px solid var(--tinta); border-radius: 8px; padding: 16px 32px; }
+.panel-codigo small { display: block; font-weight: 800; font-size: .9375rem; }
+.panel-codigo .codigo { font: 800 clamp(2.25rem, 9vw, 3.5rem)/1.1 "Overpass", sans-serif; letter-spacing: .14em; font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; margin: 0; }
+
+/* Tarjetas de otras pantallas (login): un borde, sin sombra blanda. */
+.card { border: var(--borde) solid var(--linea); border-radius: var(--radio); background: var(--papel); box-shadow: none !important; }
+
+@media (max-width: 991.98px) {
+  .reportar { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .aviso { padding: 32px max(16px, 4vw); }
+  .aviso-pegado { position: static; }
+  .rombo-grande { display: none; }
+  .pasos { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); max-width: none; }
+  .hoja { padding: 32px max(16px, 4vw) 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0ms !important; }
+  .btn:active, .categoria label:active { transform: none; }
+}

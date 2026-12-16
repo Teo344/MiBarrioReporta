@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Reporte enviado{% endblock %}
+{% block contenido %}
+<section class="listo">
+  <h1>Listo, la directiva ya tiene tu reporte</h1>
+  <p class="mt-3 mb-0">Guarda este código. Con él puedes ver cómo avanza.</p>
+  <div class="panel-codigo">
+    <div class="panel-codigo-dentro">
+      <small>Tu código de seguimiento</small>
+      <p class="codigo" id="codigo">{{ codigo }}</p>
+    </div>
+  </div>
+  <p>Primero la directiva lo revisa. Si lo aprueba, aparece en el listado del barrio.</p>
+  <a class="btn btn-secundario mt-2 px-4" href="{% url 'reportes:reportar' %}">Reportar otro problema</a>
+</section>
+{% endblock %}

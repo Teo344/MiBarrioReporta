@@ -39,7 +39,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -65,6 +65,8 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Estilos comunes a todas las pantallas (static/css/barrio.css).
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -87,3 +89,11 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
+
+# Sesión del gestor (HU-08, RF-18): inicio de sesión con correo y contraseña; la sesión dura
+# 30 minutos sin actividad, porque se renueva en cada petición.
+LOGIN_URL = "panel:login"
+LOGIN_REDIRECT_URL = "panel:bandeja"
+LOGOUT_REDIRECT_URL = "panel:login"
+SESSION_COOKIE_AGE = 30 * 60
+SESSION_SAVE_EVERY_REQUEST = True

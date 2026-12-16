@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T00:43:07+00:00",
+  "title": "Design System: Mi Barrio Reporta",
+  "extensions": {
+    "colorMeta": {
+      "senal": {
+        "role": "primary",
+        "displayName": "Amarillo de señal",
+        "canonical": "#ffc20e",
+        "tonalRamp": [
+          "#3d320f",
+          "#856300",
+          "#bd8d00",
+          "#f5b700",
+          "#ffca2e",
+          "#ffd866",
+          "#ffe9a8",
+          "#faf6eb"
+        ]
+      },
+      "senal-osc": {
+        "role": "primary",
+        "displayName": "Amarillo oscuro",
+        "canonical": "#e5ab00",
+        "tonalRamp": [
+          "#3d320f",
+          "#856300",
+          "#bd8d00",
+          "#f5b700",
+          "#ffca2e",
+          "#ffd866",
+          "#ffe9a8",
+          "#faf6eb"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "tinta-hover": {
+        "role": "neutral",
+        "displayName": "Tinta hover",
+        "canonical": "#2b2b2b",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Fondo",
+        "canonical": "#f6f4ee",
+        "tonalRamp": [
+          "#2d2a1f",
+          "#574d2e",
+          "#7b6d41",
+          "#a08d55",
+          "#b7a776",
+          "#cabe9b",
+          "#e1dac6",
+          "#f5f3f0"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "suave": {
+        "role": "neutral",
+        "displayName": "Suave",
+        "canonical": "#4a4a44",
+        "tonalRamp": [
+          "#272725",
+          "#45453f",
+          "#62625a",
+          "#808075",
+          "#9b9b92",
+          "#b6b6af",
+          "#d5d5d2",
+          "#f3f3f2"
+        ]
+      },
+      "peligro": {
+        "role": "error",
+        "displayName": "Peligro",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#3a1319",
+          "#7b0a1c",
+          "#af0e28",
+          "#e31234",
+          "#f03d5a",
+          "#f47187",
+          "#f9afbb",
+          "#f9ecee"
+        ]
+      },
+      "papel-oscuro": {
+        "role": "neutral",
+        "displayName": "Papel (oscuro)",
+        "canonical": "#1b1b19",
+        "tonalRamp": [
+          "#272725",
+          "#454540",
+          "#62625b",
+          "#7f7f76",
+          "#9a9a92",
+          "#b5b5b0",
+          "#d5d5d2",
+          "#f3f3f2"
+        ]
+      },
+      "fondo-oscuro": {
+        "role": "neutral",
+        "displayName": "Fondo (oscuro)",
+        "canonical": "#0f0f0e",
+        "tonalRamp": [
+          "#272725",
+          "#454540",
+          "#62625b",
+          "#7f7f76",
+          "#9a9a93",
+          "#b5b5b0",
+          "#d5d5d2",
+          "#f3f3f2"
+        ]
+      },
+      "linea-oscura": {
+        "role": "neutral",
+        "displayName": "Línea (oscuro)",
+        "canonical": "#f2efe6",
+        "tonalRamp": [
+          "#2d2a1f",
+          "#574d2d",
+          "#7c6d41",
+          "#a18e54",
+          "#b7a775",
+          "#cbbf9a",
+          "#e1dac6",
+          "#f5f3f0"
+        ]
+      },
+      "suave-oscuro": {
+        "role": "neutral",
+        "displayName": "Suave (oscuro)",
+        "canonical": "#c9c5b8",
+        "tonalRamp": [
+          "#292823",
+          "#4b4739",
+          "#6b6552",
+          "#8b836a",
+          "#a59e88",
+          "#bdb8a8",
+          "#dad7ce",
+          "#f3f3f1"
+        ]
+      },
+      "peligro-oscuro": {
+        "role": "error",
+        "displayName": "Peligro (oscuro)",
+        "canonical": "#ff6b6b",
+        "tonalRamp": [
+          "#3d0f0f",
+          "#850000",
+          "#bd0000",
+          "#f50000",
+          "#ff2e2e",
+          "#ff6666",
+          "#ffa8a8",
+          "#faebeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular del panel amarillo de aviso."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titular de páginas centradas (.listo)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Legend de cada bloque del formulario."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Línea de promesa y tamaño del botón de acción."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido y valor de los campos."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de campo, botones y nombres de categoría."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Errores de campo y rótulo del panel del código."
+      },
+      "codigo": {
+        "displayName": "Codigo",
+        "purpose": "Solo el código de seguimiento."
+      }
+    },
+    "shadows": [
+      {
+        "name": "foco-halo",
+        "value": "0 0 0 7px var(--senal)",
+        "purpose": "Halo amarillo del :focus-visible junto a outline 3px solid var(--tinta), offset 2px. Único box-shadow; no da elevación."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Curva de presión y del relleno del medidor (--ease-out)."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(0.97) 160ms var(--ease-out)",
+        "purpose": ":active de .btn y de los mosaicos de categoría."
+      },
+      {
+        "name": "color",
+        "value": "150ms ease",
+        "purpose": "Cambios de fondo y color en hover/elegido; box-shadow de campos."
+      },
+      {
+        "name": "medidor",
+        "value": "transform 150ms var(--ease-out)",
+        "purpose": "Crecimiento scaleX del relleno del medidor."
+      },
+      {
+        "name": "hover-gate",
+        "value": "@media (hover: hover) and (pointer: fine)",
+        "purpose": "Todo hover vive dentro de esta consulta."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "transition-duration 0ms y sin escala al presionar."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "992px",
+        "purpose": "Debajo (max-width: 991.98px) la pantalla dividida pasa a una columna."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "col-md-6 de Bootstrap: campos de a dos."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: tinta con letra amarilla, presión a 0.97.",
+      "html": "<button class=\"ds-btn-primary\">Ingresar</button>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-btn-primary{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:6px 24px;font:800 1.0625rem Overpass,system-ui,sans-serif;border-radius:var(--radio);border:var(--borde) solid;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease;background:var(--tinta);color:var(--senal);border-color:var(--tinta)}@media (hover:hover) and (pointer:fine){.ds-btn-primary:hover{background:#2b2b2b;border-color:#2b2b2b}}.ds-btn-primary:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--senal);}.ds-btn-primary:active{transform:scale(0.97)}@media (prefers-reduced-motion: reduce){*{transition-duration:0ms!important}.ds-btn-primary:active{transform:none!important}}"
+    },
+    {
+      "name": "Botón de acción",
+      "kind": "button",
+      "refersTo": "button-accion",
+      "description": "Envío final del formulario, a todo el ancho. Uno por pantalla.",
+      "html": "<button class=\"ds-btn-accion\">Enviar reporte</button>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-btn-accion{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:6px 24px;font:800 1.0625rem Overpass,system-ui,sans-serif;border-radius:var(--radio);border:var(--borde) solid;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease;width:100%;min-height:60px;font-size:1.25rem;background:var(--tinta);color:var(--senal);border-color:var(--tinta)}@media (hover:hover) and (pointer:fine){.ds-btn-accion:hover{background:#2b2b2b;border-color:#2b2b2b}}.ds-btn-accion:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--senal);}.ds-btn-accion:active{transform:scale(0.97)}@media (prefers-reduced-motion: reduce){*{transition-duration:0ms!important}.ds-btn-accion:active{transform:none!important}}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secundario",
+      "description": "Acción alternativa: contorno de 3 px que se rellena al pasar.",
+      "html": "<a class=\"ds-btn-secundario\" href=\"#\">Reportar otro problema</a>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-btn-secundario{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:6px 24px;font:800 1.0625rem Overpass,system-ui,sans-serif;border-radius:var(--radio);border:var(--borde) solid;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease;text-decoration:none;background:transparent;color:var(--linea);border-color:var(--linea)}@media (hover:hover) and (pointer:fine){.ds-btn-secundario:hover{background:var(--linea);color:var(--papel)}}.ds-btn-secundario:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--senal);}.ds-btn-secundario:active{transform:scale(0.97)}@media (prefers-reduced-motion: reduce){*{transition-duration:0ms!important}.ds-btn-secundario:active{transform:none!important}}"
+    },
+    {
+      "name": "Campo con error",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de _campo.html: etiqueta 800, control de 48 px, error con viñeta de rombo.",
+      "html": "<div class=\"ds-campo\"><label class=\"ds-label\" for=\"ds-calle\">Calle principal</label><input class=\"ds-input\" id=\"ds-calle\" aria-invalid=\"true\" placeholder=\"Ej. Av. Cuendina\"><div class=\"ds-error\">Escribe la calle principal.</div></div>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-label{display:block;font-weight:800;margin-bottom:8px}.ds-input{box-sizing:border-box;width:100%;min-height:48px;padding:6px 12px;font:400 1.0625rem Overpass,system-ui,sans-serif;background:var(--papel);color:inherit;border:2px solid var(--linea);border-radius:var(--radio);transition:box-shadow 150ms ease}.ds-input::placeholder{color:var(--suave);opacity:.8}.ds-input:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--senal);}.ds-input[aria-invalid=true]{border:3px solid var(--peligro)}.ds-error{color:var(--peligro);font-size:.9375rem;font-weight:800;margin-top:8px;display:flex;gap:8px;align-items:baseline}.ds-error::before{content:'';flex:none;width:10px;height:10px;background:currentColor;transform:rotate(45deg) translateY(-1px)}"
+    },
+    {
+      "name": "Mosaico de categoría",
+      "kind": "custom",
+      "refersTo": "categoria-tile",
+      "description": "Firma: radio oculto con rombo de prevención y pictograma; elegido en tinta.",
+      "html": "<div class=\"ds-cats\"><div class=\"ds-cat\"><input type=\"radio\" name=\"ds-c\" id=\"ds-c1\" checked><label for=\"ds-c1\"><span class=\"ds-senal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 16h4l1.5-2M21 16h-4l-1.5-2\"/><path d=\"M8.5 14c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8c-1 1.3-2.2 2-3.5 2s-2.5-.7-3.5-2z\"/><path d=\"M12 12.2V9.5l-1.5-2\"/></svg></span>Bache</label></div><div class=\"ds-cat\"><input type=\"radio\" name=\"ds-c\" id=\"ds-c2\"><label for=\"ds-c2\"><span class=\"ds-senal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 16h4l1.5-2M21 16h-4l-1.5-2\"/><path d=\"M8.5 14c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8c-1 1.3-2.2 2-3.5 2s-2.5-.7-3.5-2z\"/><path d=\"M12 12.2V9.5l-1.5-2\"/></svg></span>Otro</label></div></div>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(152px,100%),1fr));gap:12px}.ds-cat{position:relative}.ds-cat input{position:absolute;opacity:0;pointer-events:none}.ds-cat label{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:var(--borde) solid var(--linea);border-radius:var(--radio);font-weight:800;cursor:pointer;text-align:center;padding:16px 8px;user-select:none;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease}.ds-cat label:active{transform:scale(0.97)}.ds-senal{width:56px;height:56px;background:var(--senal);border:var(--borde) solid var(--tinta);border-radius:5px;transform:rotate(45deg);display:grid;place-items:center;color:var(--tinta)}.ds-senal svg{width:30px;height:30px;transform:rotate(-45deg)}.ds-cat input:checked+label{background:var(--tinta);color:var(--senal);border-color:var(--tinta)}.ds-cat input:focus-visible+label{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--senal);}@media (hover:hover) and (pointer:fine){.ds-cat input:not(:checked)+label:hover{background:color-mix(in srgb,var(--senal) 22%,var(--papel))}}@media (prefers-reduced-motion: reduce){*{transition-duration:0ms!important}.ds-cat label:active{transform:none!important}}"
+    },
+    {
+      "name": "Medidor de capacidad",
+      "kind": "custom",
+      "description": "Pista de 6 px sin borde con conteo tabular; amarillo oscuro al alcanzar el mínimo.",
+      "html": "<div class=\"ds-medidor\" data-estado=\"ok\"><div class=\"ds-pista\"><div class=\"ds-relleno\" style=\"transform:scaleX(.24)\"></div></div><span class=\"ds-texto\">120 de 500 caracteres.</span></div>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-medidor{display:flex;align-items:center;gap:16px}.ds-pista{flex:1;height:6px;background:color-mix(in srgb,var(--linea) 18%,transparent);border-radius:3px;overflow:hidden;position:relative}.ds-relleno{position:absolute;inset:0;background:var(--linea);transform-origin:left;transition:transform 150ms var(--ease-out)}.ds-medidor[data-estado=ok] .ds-relleno{background:var(--senal-osc)}.ds-texto{font-size:.9375rem;color:var(--suave);font-variant-numeric:tabular-nums;white-space:nowrap}"
+    },
+    {
+      "name": "Panel del código",
+      "kind": "card",
+      "refersTo": "panel-codigo",
+      "description": "Placa amarilla con recuadro de tinta para identificadores que el vecino guarda.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-dentro\"><small>Tu código de seguimiento</small><p class=\"ds-codigo\">MBR-4K7Q</p></div></div>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-panel{display:inline-block;background:var(--senal);color:var(--tinta);border-radius:12px;padding:8px}.ds-panel-dentro{border:4px solid var(--tinta);border-radius:8px;padding:16px 32px;text-align:center}.ds-panel small{display:block;font-weight:800;font-size:.9375rem}.ds-codigo{font:800 clamp(2.25rem,9vw,3.5rem)/1.1 Overpass,sans-serif;letter-spacing:.14em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:0}"
+    },
+    {
+      "name": "Resumen de errores",
+      "kind": "custom",
+      "refersTo": "resumen-errores",
+      "description": "Recuadro rojo de 3 px que recibe el foco al volver con errores.",
+      "html": "<div class=\"ds-resumen\" role=\"alert\" tabindex=\"-1\"><strong>No pudimos guardar tu reporte.</strong> Revisa los campos marcados en rojo.</div>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-resumen{border:var(--borde) solid var(--peligro);border-radius:var(--radio);padding:16px 24px;font-weight:600}.ds-resumen strong{display:block;font-weight:800}.ds-resumen:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--senal);}"
+    },
+    {
+      "name": "Barra superior",
+      "kind": "nav",
+      "refersTo": "barra",
+      "description": "Barra negra con marca amarilla, rombo de 16 px y enlace con subrayado amarillo.",
+      "html": "<header class=\"ds-barra\"><span class=\"ds-marca\"><span class=\"ds-rombo\"></span>Mi Barrio Reporta</span><a class=\"ds-enlace\" href=\"#\">Reportar un problema</a></header>",
+      "css": ":host{--senal:#ffc20e;--senal-osc:#e5ab00;--tinta:#111111;--papel:#ffffff;--fondo:#f6f4ee;--linea:#111111;--suave:#4a4a44;--peligro:#c8102e;--radio:6px;--borde:3px;--ease-out:cubic-bezier(0.23,1,0.32,1);font-family:Overpass,system-ui,sans-serif;font-size:1.0625rem;color:#111}.ds-barra{background:var(--tinta);color:#fff;min-height:64px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.ds-marca{color:var(--senal);font-weight:800;font-size:1.25rem;display:inline-flex;align-items:center;gap:12px}.ds-rombo{width:16px;height:16px;background:var(--senal);transform:rotate(45deg);flex:none}.ds-enlace{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}.ds-enlace:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 7px var(--senal);}@media (hover:hover) and (pointer:fine){.ds-enlace:hover{border-bottom-color:var(--senal)}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Señal de prevención",
+    "overview": "Reportar un riesgo del barrio se siente como levantar una señal vial preventiva: alto contraste, inmediato y legible a distancia. El amarillo reflectivo ocupa regiones enteras (el panel de aviso, el panel del código), la tinta negra dibuja bordes gruesos y letras pesadas, y el trabajo de verdad ocurre sobre paneles de papel blanco. La tipografía es Overpass, de linaje de letrero de carretera, y casi todo lo que se puede leer como señal va en peso 800.\n\nLa firma es el rombo de prevención: cada categoría es un rombo amarillo con borde negro y un pictograma SVG de trazo único dentro. El rombo también aparece pequeño en la marca de la barra, grande en el panel de aviso y como viñeta de los errores. Una pantalla nueva que no tenga un rombo o un campo amarillo probablemente no pertenece a este mundo.\n\nSe rechaza el formulario cívico blanco con botón azul: nada de azul Bootstrap, nada de tarjetas con sombra blanda, nada de grises tímidos para la acción principal.",
+    "keyCharacteristics": [
+      "Amarillo #ffc20e en superficies grandes, nunca como texto sobre blanco.",
+      "Tinta negra de 3 px en bordes de botones, mosaicos y paneles; radio de 6 px.",
+      "Overpass 800 para títulos, etiquetas, botones y señales; 400/600 para lectura.",
+      "Plano: profundidad por contraste y bordes, sin sombras.",
+      "Tema claro y oscuro por `data-bs-theme`, resuelto desde `prefers-color-scheme` en `templates/base.html`."
+    ],
+    "rules": [
+      {
+        "name": "The Tinta Fija Rule",
+        "body": "Usa `--tinta` donde el elemento es parte de la señal (rombo, panel amarillo, botón principal en claro) y `--linea` donde es un borde de trabajo que debe invertirse en oscuro. Amarillo y tinta siempre viajan juntos: el amarillo lleva texto `--tinta` y la tinta lleva texto amarillo o blanco.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inversión Oscura Rule",
+        "body": "En tema oscuro el botón principal y el mosaico elegido pasan a fondo amarillo con letra tinta; no se queda negro sobre negro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Señal Plana Rule",
+        "body": "Si algo necesita destacarse, gana borde de 3 px o fondo amarillo; nunca una sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar `--senal` (#ffc20e) en regiones enteras con texto `--tinta` encima.",
+      "**Do** dar a cada botón, mosaico y recuadro el borde de 3 px y el radio de 6 px del sistema.",
+      "**Do** incluir los campos con `templates/_campo.html` para que etiqueta, ayuda, error y `aria-describedby` queden conectados.",
+      "**Do** dibujar pictogramas nuevos en `templates/_pictograma.html` con SVG 24×24, trazo de 2 px, puntas redondeadas y `currentColor`, y presentarlos dentro de un rombo.",
+      "**Do** poner el efecto de presión `scale(0.97)` en 160 ms con `cubic-bezier(0.23, 1, 0.32, 1)` en todo lo que se pulsa.",
+      "**Do** limitar los hovers a `@media (hover: hover) and (pointer: fine)`.",
+      "**Do** respetar `prefers-reduced-motion`: transiciones a 0 ms y sin escala al presionar.",
+      "**Do** definir cada color nuevo para los dos temas en los bloques `[data-bs-theme]` de `static/css/barrio.css`.",
+      "**Do** mantener objetivos táctiles de al menos 44 px (48 px en botones y campos)."
+    ],
+    "donts": [
+      "**Don't** usar el azul de Bootstrap ni dejar un `.btn-primary` con sus colores por defecto.",
+      "**Don't** agregar sombras blandas a tarjetas, paneles o botones; el único `box-shadow` es el halo del foco.",
+      "**Don't** escribir texto amarillo sobre papel blanco; el amarillo va sobre tinta o como fondo.",
+      "**Don't** usar `--peligro` para algo que no sea un error.",
+      "**Don't** traer otra familia tipográfica ni pesos fuera de 400, 600 y 800.",
+      "**Don't** usar íconos de fuente o emoji en lugar de pictogramas SVG."
+    ]
+  }
+}

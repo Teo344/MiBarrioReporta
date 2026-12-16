@@ -63,6 +63,7 @@ Con la aplicación en marcha:
 - Swagger UI: http://localhost:8000/api/docs/
 - Esquema OpenAPI: http://localhost:8000/api/schema/
 - Administración de Django: http://localhost:8000/admin/
+- Reportar un problema (vecino, sin cuenta): http://localhost:8000/reportar/
 
 Para ver el árbol de dependencias: `pipdeptree`.
 
@@ -73,6 +74,7 @@ Para ver la cobertura: `pytest --cov`. La integración continua ([ci.yml](.githu
 | Módulo | Ruta | Operaciones | Estado |
 |---|---|---|---|
 | Gestores (CU09) | `/api/gestores` | `GET` (filtro `?activo=true/false`), `GET /{id}`, `POST`, `PUT /{id}`, `PATCH /{id}/baja` | Disponible |
+| Reportes (CU01, HU-01) | `/reportar/` | Formulario del vecino; al enviar muestra el código de seguimiento en `/reportar/listo/` | Disponible |
 
 Las decisiones del módulo (atributos, validaciones y reglas de negocio) están en [DECISIONES.md](docs/proceso/DECISIONES.md). Los errores se devuelven en formato ProblemDetail (RFC 7807): 400 si los datos no son válidos, 404 si el gestor no existe y 409 si se viola una regla de negocio (correo repetido o dar de baja al último gestor activo).
 

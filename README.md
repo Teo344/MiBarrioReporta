@@ -12,7 +12,8 @@ Aplicación web para que los vecinos del **Barrio Cuendina (Amaguaña)** reporte
 | Hito | Semana | Estado |
 |---|---|---|
 | v0.1.0: requisitos, casos de uso, arquitectura y prototipo | 6 | Hecho el 02/12/2026, pendiente de revisión de la docente |
-| v1.0: reporte, consulta, moderación y listado público | 11 | Pendiente |
+| v0.2.0: prototipo funcional (reportar, consultar, moderar y listado público) | — | Hecho el 15/12/2026 ([plan](docs/proceso/PLAN_PROTOTIPO.md) y [guion de demostración](docs/proceso/GUION_DEMO_PROTOTIPO.md)) |
+| v1.0: fotos, apoyos y reportes parecidos (HU-02, HU-06, HU-05) | 11 | Pendiente |
 | v1.1: versión validada en el piloto | 16 | Pendiente |
 
 ## Tecnología
@@ -68,6 +69,8 @@ Con la aplicación en marcha:
 - Ver los reportes del barrio (públicos, con filtros): http://localhost:8000/reportes/
 - Panel de la directiva (requiere sesión; crea un gestor con `python manage.py createsuperuser`): http://localhost:8000/panel/
 
+Para recorrer el prototipo de principio a fin (reportar → aprobar → listado → consulta), sigue el [guion de demostración](docs/proceso/GUION_DEMO_PROTOTIPO.md).
+
 Para ver el árbol de dependencias: `pipdeptree`.
 
 Para ver la cobertura: `pytest --cov`. La integración continua ([ci.yml](.github/workflows/ci.yml)) ejecuta `check`, revisa que no falten migraciones y corre `pytest` con cobertura mínima de 70 % (RNF7) en cada pull request a `main`.
@@ -98,17 +101,25 @@ Local, pruebas, preproducción y producción, con su configuración y sus variab
 ├── requirements.txt     dependencias para ejecutar
 ├── requirements-dev.txt dependencias para pruebas y herramientas
 ├── pytest.ini           pytest usa config.settings.test
+├── PRODUCT.md           para quién es la app y el tono de sus textos
+├── DESIGN.md            sistema visual «señal de prevención» (colores, tipografía, componentes)
 ├── config/              proyecto Django: settings por entorno (base, dev, test, prod) y rutas
-├── gestores/            app del módulo de gestores, un archivo por capa
-│                        (models, repositories, serializers, services, views, exceptions)
+├── catalogos/           calles y categorías (modelos, admin y datos de ejemplo)
+├── reportes/            reportes del vecino: domain (RN1, RN2, RN4), models, services,
+│                        forms, views y plantillas de reportar, consulta y listado
+├── gestores/            gestores: API (un archivo por capa) y panel web (panel.py,
+│                        login, bandeja y detalle)
+├── templates/           plantilla base y fragmentos comunes
+├── static/css/          barrio.css, estilos de todas las pantallas
 ├── .gitignore
-├── .github/             plantillas de pull request e issues
+├── .github/             plantillas de pull request e issues, y CI (workflows/ci.yml)
 └── docs/
     ├── 01-inicio/       concepto, acta, matriz de decisión, riesgos y plan de construcción (Taller 1 y 2)
     ├── 02-requisitos/   requisitos, historias, backlog y plan de sprints (Tarea 2)
     ├── 03-modelado/     casos de uso y diagrama editable (Tarea 3)
     ├── 04-arquitectura/ decisión de arquitectura
-    └── proceso/         PROCESO.md, DECISIONES.md, ENTORNOS.md y actas de retrospectiva
+    └── proceso/         PROCESO.md, DECISIONES.md, ENTORNOS.md, plan y guion del prototipo,
+                         y actas de retrospectiva
 ```
 
 ## Cómo trabajar
